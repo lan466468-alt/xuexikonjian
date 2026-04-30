@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+app:
+  upload-dir: ${APP_UPLOAD_DIR:./uploads}
+  auth:
+    secret: ${APP_AUTH_SECRET:wuzhiyin-demo-secret}
+    expire-hours: ${APP_AUTH_EXPIRE_HOURS:24}
+  order:
+    return-window-seconds: ${APP_ORDER_RETURN_WINDOW_SECONDS:20}
+    auto-cancel-minutes: ${APP_ORDER_AUTO_CANCEL_MINUTES:30}
+    auto-complete-minutes: ${APP_ORDER_AUTO_COMPLETE_MINUTES:1440}
+
+spring:
+  datasource:
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    url: ${DB_URL:jdbc:mysql://localhost:3306/fleamarket_db?useUnicode=true&characterEncoding=utf-8&useSSL=true&serverTimezone=UTC}
+    driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
